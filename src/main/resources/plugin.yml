@@ -1,0 +1,15 @@
+name: BetterConnections
+version: '0.1.1'
+main: lan.overlook.betterconnections.BetterConnections
+api-version: '26.3'
+description: Automatic extra connections between existing vanilla building blocks.
+commands:
+  betterconnections:
+    description: Reload configuration or show plugin status.
+    usage: /betterconnections <reload|status>
+    permission: betterconnections.admin
+    aliases: [bc]
+permissions:
+  betterconnections.admin:
+    description: Manage BetterConnections configuration.
+    default: op

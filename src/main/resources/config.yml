@@ -1,0 +1,13 @@
+# Start disabled; add the exact Bukkit name of a test world to enable.
+# Use "*" to enable in every world. An empty list disables all worlds.
+worlds: []
+
+connections:
+  fences-to-panes: true
+  fences-to-walls: true
+  fences-to-bars: true
+  wood-to-nether-fences: true
+
+# Maximum number of queued block positions examined each server tick.
+# Existing builds are not scanned automatically.
+max-blocks-per-tick: 512
