@@ -14,6 +14,8 @@ jobs:
           cache: maven
       - run: mvn -B clean verify
       - run: bash tests/install-test.sh
+      - run: python3 -m unittest discover -s tests -p test_recovery.py -v
+      - run: bash tests/uninstall-test.sh
       - uses: actions/upload-artifact@v4
         with:
           name: better-connections
