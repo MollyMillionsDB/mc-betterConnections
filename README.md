@@ -1,6 +1,6 @@
-# BetterConnections 0.1.1 (experimental)
+# BetterConnections 0.1.2 (experimental)
 
-A dependency-free Paper plugin for automatic extra horizontal connections between vanilla fences, glass panes, walls and bars. No resource pack, client mod or player command required. Target: Paper 26.3, Java 25. This is a first test release, not a production-certified build.
+A dependency-free Paper plugin for automatic extra horizontal connections between vanilla fences, glass panes, walls and bars. No resource pack, client mod or player command required. Target: Paper 26.3, Java 25. This is an experimental release, not a production-certified build.
 
 ## Install / update
 
@@ -25,7 +25,22 @@ The current JAR and configuration are backed up in the checkout's ignored `.back
 
 ## Configuring without restarting
 
-Edit `plugins/BetterConnections/config.yml`. Add exact Bukkit world names to `worlds`; an empty list disables all worlds and "*" enables every world. Then run `/betterconnections reload` (or `/bc reload`) and `/bc status` as an operator or from console. An invalid reload leaves the last valid settings active. This reloads configuration only, not Java code. Changes apply to subsequent local block updates; it does not automatically undo existing connections.
+Edit `plugins/BetterConnections/config.yml`. Add exact Bukkit world names to `worlds`; an empty list disables all worlds and "*" enables every world. Then run `/betterconnections reload` (or `/bc reload`) and `/bc status` as an operator or from console. An invalid reload leaves the last valid settings active. This reloads configuration only, not Java code. Changes apply to subsequent local block updates; it does not automatically undo existing connections. Status lists enabled and disabled loaded worlds, plus configured worlds that are not loaded.
+
+For example, to keep a test world active while a survival world remains disabled:
+
+```yaml
+worlds:
+  - testworld
+```
+
+Only after testing and backing up, explicitly add the survival world's exact name and run `/bc reload`. Other worlds (including separate Nether and End worlds) remain disabled unless listed. Avoid the wildcard for staged adoption. The installer preserves existing settings across upgrades.
+
+## Recovery
+
+World changes are saved as vanilla block states, not custom block types or custom world formats. Removing a world from the allowlist or uninstalling the plugin stops further plugin edits but does not restore all existing states. Subsequent vanilla neighbor updates may normalize these. A JAR rollback is not a world rollback.
+
+Before enabling a production world, save and verify a full server backup and keep a copy outside your automatic retention directory. Later snapshots can contain changes made by the plugin; they do not rewrite older archives. A full restore from the pre-activation snapshot restores the prior state but loses later gameplay progress. For local visual or collision issues, disable the affected world first and investigate targeted repairs before restoring the complete server.
 
 ## Scope
 
@@ -58,5 +73,5 @@ Java 25 and Maven 3.9+:
 mvn clean verify
 ```
 
-Output: `target/better-connections-0.1.1.jar`.
+Output: `target/better-connections-0.1.2.jar`.
 The unit tests check the allowed connection matrix and independent configuration switches; they do not simulate actual Paper world physics.

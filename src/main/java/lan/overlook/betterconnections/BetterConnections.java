@@ -108,9 +108,9 @@ public final class BetterConnections extends JavaPlugin implements Listener {
             return true;
         }
         if (args[0].equalsIgnoreCase("status")) {
-            sender.sendMessage("BetterConnections " + getPluginMeta().getVersion() + " | Worlds: " + worlds
-                    + " | Queue: " + queue.size() + " | Budget: " + budget);
-            sender.sendMessage("Rules: " + rules);
+            sender.sendMessage(StatusReport.format(getPluginMeta().getVersion(), worlds,
+                    Bukkit.getWorlds().stream().map(World::getName).toList(),
+                    rules, queue.size(), budget));
             return true;
         }
         return false;
@@ -122,7 +122,7 @@ public final class BetterConnections extends JavaPlugin implements Listener {
     }
 
     private boolean enabled(World world) {
-        return worlds.contains("*") || worlds.contains(world.getName());
+        return StatusReport.enabled(worlds, world.getName());
     }
 
     private record Position(UUID world, int x, int y, int z) {
